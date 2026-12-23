@@ -58,7 +58,7 @@ export default function Hero() {
             animationDelay: "500ms",
           }}>
             {[
-              { value: "6+", label: "Projets réalisés" },
+              { value: "8+", label: "Projets réalisés" },
               { value: "10+", label: "Technologies maîtrisées" },
               { value: "Rust·Go·Python", label: "Langages principaux" },
             ].map(s => (

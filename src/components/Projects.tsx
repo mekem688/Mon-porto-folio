@@ -7,9 +7,30 @@ type Project = {
   demo?: string;
   featured?: boolean;
   icon: string;
+  image?: string;
 };
 
 const projects: Project[] = [
+  {
+    name: "Lab Active Directory",
+    icon: "🖧",
+    featured: true,
+    description: "Laboratoire réseau AD DS",
+    long: "Mise en place d’un domaine Active Directory data.local avec Windows Server 2025, AD DS et DNS. Création d’un utilisateur dans une unité d’organisation, intégration d’un poste Windows 10 au domaine et documentation des tests, prérequis réseau et procédures de dépannage.",
+    tags: ["Active Directory", "Windows Server", "DNS", "VMware", "PowerShell"],
+    github: "https://github.com/mekem688/lab-reseau",
+    image: "https://raw.githubusercontent.com/mekem688/lab-reseau/main/captures/Capture_d_cran_2026-12-05_124259.png",
+  },
+  {
+    name: "Durcissement Apache2",
+    icon: "🛡️",
+    featured: true,
+    description: "Audit réseau et hardening Apache",
+    long: "Audit d’un serveur Apache 2.4.59 sous Debian dans un réseau VMware isolé. Découverte Nmap des hôtes, énumération des services, scripts NSE, analyse des en-têtes HTTP puis durcissement via hardening.conf, contrôle de syntaxe et validation après redémarrage.",
+    tags: ["Apache2", "Debian", "Nmap", "NSE", "Linux Hardening", "VMware"],
+    github: "https://github.com/mekem688/apache2-nse-audit-hardening",
+    image: "https://raw.githubusercontent.com/mekem688/apache2-nse-audit-hardening/main/docs/images/10-curl-post-hardening.png",
+  },
   {
     name: "Nexio",
     icon: "💬",
@@ -121,6 +142,23 @@ export default function Projects() {
                   )}
                 </div>
               </div>
+              {p.image && (
+                <div style={{
+                  order: i % 2 === 0 ? 1 : 0,
+                  minWidth: "280px", maxWidth: "420px", width: "100%",
+                  alignSelf: "center",
+                }}>
+                  <img
+                    src={p.image}
+                    alt={`Capture du projet ${p.name}`}
+                    loading="lazy"
+                    style={{
+                      width: "100%", aspectRatio: "16 / 10", objectFit: "cover",
+                      borderRadius: "8px", border: "1px solid rgba(100,255,218,0.12)",
+                    }}
+                  />
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -158,6 +196,18 @@ export default function Projects() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          #projects .card[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+          }
+          #projects .card[style*="grid-template-columns"] > div {
+            order: 0 !important;
+            max-width: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }
