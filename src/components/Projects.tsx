@@ -12,6 +12,16 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "Partage de fichiers Samba",
+    icon: "🗂️",
+    featured: true,
+    description: "Partage SMB sécurisé sur réseau local",
+    long: "Mise en place d’un serveur Samba sous Ubuntu pour partager des fichiers avec des clients Windows sur un réseau local. Le guide documente la configuration des partages authentifiés, les permissions Linux, les tests avec smbclient et les précautions de pare-feu.",
+    tags: ["Samba", "Ubuntu", "SMB", "Windows", "Linux", "Réseau"],
+    github: "https://github.com/mekem688/SAMBA-share-stockage",
+    image: "https://raw.githubusercontent.com/mekem688/SAMBA-share-stockage/main/docs/images/captures/04-partage-windows.png",
+  },
+  {
     name: "Lab Active Directory",
     icon: "🖧",
     featured: true,
